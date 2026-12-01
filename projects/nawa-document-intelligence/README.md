@@ -49,6 +49,8 @@ On 1 December 2026, a separate synthetic PostgreSQL Compose project used the obs
 
 The receiver was local and checked the bearer header and aggregate-only payload. An organization-approved destination, recipient, and escalation schedule still require verification. The observer requires host Docker access and uses the existing schema.
 
+The observer is proposed in [draft PR #16](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/16) against the portal source branch. Staging acceptance requires an approved receiver, a named responder, an escalation rule, and a separate-worker environment. Verify delivery and recovery before relying on the observer for incident response.
+
 ## Proposed cloud pilot and historical cost estimate
 
 1. Approve provider, location, account, data classification, IAM, secrets source and a spending limit. Select one environment to test.
