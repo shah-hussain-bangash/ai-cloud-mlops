@@ -51,6 +51,8 @@ The receiver was local and checked the bearer header and aggregate-only payload.
 
 The observer is proposed in [draft PR #16](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/16) against the portal source branch. Staging acceptance requires an approved receiver, a named responder, an escalation rule, and a separate-worker environment. Verify delivery and recovery before relying on the observer for incident response.
 
+On 1 December 2026, GitHub Actions reported success for the portal reference checks, synthetic demo tests, and Docker smoke workflow on PR #16 at `e5e5a6c`. The alert receiver results above come from the separate local rehearsal. [Portal reference checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/46650854319)
+
 ## Proposed cloud pilot and historical cost estimate
 
 1. Approve provider, location, account, data classification, IAM, secrets source and a spending limit. Select one environment to test.
