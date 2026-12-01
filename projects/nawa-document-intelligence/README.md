@@ -36,6 +36,19 @@ On 1 December 2026, one text-based Compose run at `b461012` observed English upl
 | Rollback | The local follow-up restored the previously tested `b461012` images using the same volumes. Schema `7f0600000001` and migration files matched, and a fresh reviewer verified the report and access rules in 41.734 seconds. For incompatible releases restore the pre-change database and matching evidence snapshot into fresh storage before switching traffic. |
 | Backups | Freeze writers when coordinating a PostgreSQL logical dump and evidence-volume copy. Restore both into an empty replacement project before starting API/worker. Verify approved report status, pinned original hashes and the withdrawn original being inaccessible. Keep private archives separately and record elapsed recovery. The existing [SQLite backup tool](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/6ab697bf155ee9ef61deae7cecf81382718c846e/portal/scripts/backup_workspace.py) uses SQLite backup, a checksummed manifest and an empty restore destination. It handles SQLite only. |
 
+## Local alert delivery rehearsal
+
+On 1 December 2026, a separate synthetic PostgreSQL Compose project used the observer at `e5e5a6c611d9dd740c0b37f7c7e8c68cd3f29bef`. The observer reads web readiness, Docker worker health, and the aggregate queue diagnostic. It sends state changes to a configured webhook and records acknowledged transitions in a local state file. [Implementation and runbook](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/e5e5a6c611d9dd740c0b37f7c7e8c68cd3f29bef/portal/ALERT-MONITORING.md)
+
+| Check | Observed result |
+| --- | --- |
+| Stop and restart the worker | The web endpoint stayed ready while the worker alert fired. After restart, the receiver accepted its recovery notice and the worker drained the synthetic queue. |
+| Queue age, expired lease, and repeated failures | A real queued upload exceeded the two-second rehearsal threshold. Synthetic database states supplied the expired lease and repeated-failure inputs. All three signals fired and resolved. |
+| Stop and restore the web service | The receiver accepted both web outage and recovery notifications. |
+| Delivery retry and duplicate suppression | A loopback receiver returned HTTP 503 once. The next check retried the active alert. Across all checks the receiver accepted 10 transitions, with no duplicates during steady-state polling. |
+
+The receiver was local and checked the bearer header and aggregate-only payload. An organization-approved destination, recipient, and escalation schedule still require verification. The observer requires host Docker access and uses the existing schema.
+
 ## Proposed cloud pilot and historical cost estimate
 
 1. Approve provider, location, account, data classification, IAM, secrets source and a spending limit. Select one environment to test.
