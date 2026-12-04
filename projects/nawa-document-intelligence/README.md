@@ -53,6 +53,12 @@ The observer is proposed in [draft PR #16](https://github.com/shah-hussain-banga
 
 On 1 December 2026, GitHub Actions reported success for the portal reference checks, synthetic demo tests, and Docker smoke workflow on PR #16 at `e5e5a6c`. The alert receiver results above come from the separate local rehearsal. [Portal reference checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/46650854319)
 
+### Delivery durability follow-up — 4 December 2026
+
+Revision `f4a2ed1896d3d36821ac95ccf6b536d4fda038b6` in draft PR #16 now saves pending transitions before posting to the receiver. A loopback HTTP check used four separate observer processes. The receiver returned HTTP 503 while the failure was active and again after simulated recovery. When the receiver returned HTTP 204, it received the original firing event first and its resolved event second. The firing event kept the same idempotency key on every attempt. A subsequent check sent no duplicate.
+
+Two local regression tests passed for ordered replay and compatibility with existing observer state files. This follow-up exercised delivery and state handling with simulated readiness inputs. The earlier Compose rehearsal above exercised real service stops. Organization-approved external delivery is still unverified.
+
 ## Proposed cloud pilot and historical cost estimate
 
 1. Approve provider, location, account, data classification, IAM, secrets source and a spending limit. Select one environment to test.
