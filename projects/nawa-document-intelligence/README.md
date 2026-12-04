@@ -59,6 +59,14 @@ Revision `f4a2ed1896d3d36821ac95ccf6b536d4fda038b6` in draft PR #16 now saves pe
 
 Two local regression tests passed for ordered replay and compatibility with existing observer state files. This follow-up exercised delivery and state handling with simulated readiness inputs. The earlier Compose rehearsal above exercised real service stops. Organization-approved external delivery is still unverified.
 
+### Combined worker and receiver outage
+
+On 4 December 2026 a fresh disposable PostgreSQL Compose project ran the separate-worker profile. With observer revision `f4a2ed1`, stopping the worker left web readiness healthy. The loopback receiver returned HTTP 503 before and after the worker restarted. Once the receiver returned HTTP 204, the observer sent the original firing event followed by its recovery event. The firing event retained the same payload and idempotency key on all three attempts. The final healthy check sent no request and the on-disk queue was empty.
+
+GitHub Actions also reported success for all three workflows at `f4a2ed1`. These workflows are separate from the local fault rehearsal. [Portal reference checks](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/47273640046)
+
+This exercised a real worker stop and restart with a simulated receiver failure. An organization-approved receiver, responder, and escalation rule still need staging verification.
+
 ## Proposed cloud pilot and historical cost estimate
 
 1. Approve provider, location, account, data classification, IAM, secrets source and a spending limit. Select one environment to test.
