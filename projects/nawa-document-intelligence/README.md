@@ -67,6 +67,12 @@ GitHub Actions also reported success for all three workflows at `f4a2ed1`. These
 
 This exercised a real worker stop and restart with a simulated receiver failure. An organization-approved receiver, responder, and escalation rule still need staging verification.
 
+## Verified local restore and permissions — 5 December 2026
+
+The NAWA v0.6.6 candidate at application revision `b10db2359bfeaa0d98dd6500b62f04da882c1726` was exercised in two new local Compose projects. A PostgreSQL dump and original-file archive passed checksum verification and were restored into the replacement using the same images. The authorized reviewer opened the approved JSON and printable report, and both original files matched their pinned SHA-256 hashes. The withdrawn original stayed unavailable. All four cross-tenant reads returned HTTP 404 and all four signed-out reads returned HTTP 401 before and after restore.
+
+Capture after quiescence took **0.884 seconds**. Restore through the final access checks took **42.052 seconds**, including Docker startup. These are measurements from one synthetic, same-version rehearsal on Docker Desktop. Point-in-time recovery, post-snapshot identity changes, and host-loss recovery were outside the test. [Draft application PR](https://github.com/shah-hussain-bangash/nawa-document-intelligence/pull/34) · [Reproduction and measured scope](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/479fa208a083d8f7e6859af3374a44bf18b806db/portal/evals/recovery-authorization-v1/README.md)
+
 ## Proposed cloud pilot and historical cost estimate
 
 1. Approve provider, location, account, data classification, IAM, secrets source and a spending limit. Select one environment to test.
